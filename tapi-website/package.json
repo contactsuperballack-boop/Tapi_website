@@ -1,0 +1,12 @@
+{
+  "name": "tapi-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marketing site for Tapi, the AI travel concierge for Nigeria.",
+  "scripts": {
+    "strings": "node scripts/extract-strings.mjs",
+    "translate": "node scripts/translate.mjs",
+    "dev": "npx --yes serve . -l 3000"
+  },
+  "engines": { "node": ">=18" }
+}
