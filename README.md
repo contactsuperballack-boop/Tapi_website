@@ -11,6 +11,18 @@ Static marketing site for Tapi, the AI travel concierge for Nigeria. Plain HTML,
 
 `vercel.json` turns on clean URLs (`/pricing` instead of `/pricing.html`), sets the security headers and sets caching.
 
+## Home page
+
+The home page has its own styles and motion in `assets/css/home.css` and `assets/js/home.js`; every other page uses only `site.css`.
+
+- **Hero:** a hairline between "TA" and "PI" opens into a pill showing a looping sky video. The design is adapted from the free "Wild Pil" design on MotionSites.
+- **Videos:** the hero sky and the closing band at the bottom are hosted on the MotionSites CDN; the URLs are in `index.html`. To use your own footage, replace the `<source src>` in `.pill` and `.band`. Short, muted, loopable MP4s of 3 to 6 MB work best.
+- If a video fails to load, a CSS sky gradient shows instead. With JavaScript off or reduced motion on, the page shows its finished state with nothing hidden.
+
+Copy changed on the home page, so run `npm run strings` and then `npm run translate` to refresh the locale files.
+
+`.claude/skills/` holds the MotionSites and humanizer skills used to build the site. `.vercelignore` keeps that folder out of the deploy.
+
 ## Settings: `assets/js/config.js`
 
 | Setting | What it does |
