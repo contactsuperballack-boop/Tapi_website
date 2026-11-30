@@ -4,9 +4,8 @@
   'use strict';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pill = document.getElementById('pill');
-  const phone = () => matchMedia('(max-width: 720px)').matches;
 
-  // 1. The reveal: a hairline between TA and PI opens into a slit, a circle, then the wide pill.
+  // 1. The reveal: a hairline under the word opens into a slit, a circle, then the wide pill.
   let anims = [];
   function reveal() {
     if (!pill || reduce || !pill.animate) return;
@@ -15,24 +14,14 @@
     const fs = parseFloat(getComputedStyle(pill.parentNode).fontSize);
     const T = { duration: 2100, fill: 'both', delay: 120 };
     const hair = pill.querySelector('.hair');
-    if (phone()) {
-      // On a phone the pill spans the width and opens vertically.
-      anims.push(pill.animate([
-        { height: '1.5px', clipPath: 'inset(0 50%)', offset: 0 },
-        { height: '1.5px', clipPath: 'inset(0 0%)', offset: .14, easing: 'cubic-bezier(.5,0,.3,1)' },
-        { height: H * .1 + 'px', offset: .3, easing: 'cubic-bezier(.45,0,.3,1)' },
-        { height: H * .55 + 'px', offset: .58, easing: 'cubic-bezier(.4,0,.2,1)' },
-        { height: H + 'px', clipPath: 'inset(0 0%)', offset: 1 }
-      ], T));
-    } else {
-      anims.push(pill.animate([
-        { width: fs * .012 + 'px', height: H + 'px', marginInline: fs * .026 + 'px', clipPath: 'inset(50% 0)', offset: 0 },
-        { width: fs * .012 + 'px', marginInline: fs * .026 + 'px', clipPath: 'inset(0% 0)', offset: .14, easing: 'cubic-bezier(.5,0,.3,1)' },
-        { width: fs * .16 + 'px', offset: .3, easing: 'cubic-bezier(.45,0,.3,1)' },
-        { width: H + 'px', marginInline: fs * .05 + 'px', offset: .58, easing: 'cubic-bezier(.4,0,.2,1)' },
-        { width: W + 'px', height: H + 'px', marginInline: fs * .09 + 'px', clipPath: 'inset(0% 0)', offset: 1 }
-      ], T));
-    }
+    // The pill sits under the word and opens sideways: hairline, slit, circle, then the full window.
+    anims.push(pill.animate([
+      { width: '1.5px', height: H + 'px', clipPath: 'inset(50% 0)', offset: 0 },
+      { width: '1.5px', clipPath: 'inset(0% 0)', offset: .14, easing: 'cubic-bezier(.5,0,.3,1)' },
+      { width: Math.max(fs * .16, 8) + 'px', offset: .3, easing: 'cubic-bezier(.45,0,.3,1)' },
+      { width: H + 'px', offset: .58, easing: 'cubic-bezier(.4,0,.2,1)' },
+      { width: W + 'px', height: H + 'px', clipPath: 'inset(0% 0)', offset: 1 }
+    ], T));
     if (hair) anims.push(hair.animate([{ opacity: 1 }, { opacity: 1, offset: .14 }, { opacity: 0, offset: .3 }, { opacity: 0 }], T));
     // When the reveal ends, drop the inline sizes so CSS owns the layout again (resizes stay correct).
     anims[0].onfinish = () => { anims.forEach((a) => a.cancel()); anims = []; };

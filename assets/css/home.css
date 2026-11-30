@@ -1,5 +1,5 @@
-/* Home page. Hero adapted from the "Wild Pil" MotionSites design: a hairline between TA and PI
-   opens into a pill-shaped window onto the sky. Loaded on index.html only. */
+/* Home page. Hero adapted from the "Wild Pil" MotionSites design: the word TAPI over a pill-shaped
+   window onto the sky that opens from a hairline. Loaded on index.html only. */
 html,body{background:var(--bg)}
 .home{--e-out:cubic-bezier(.22,1,.36,1);--serif:"Cormorant Garamond",Cardo,Georgia,serif;
   --sky:radial-gradient(60% 70% at 62% 78%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),radial-gradient(40% 50% at 40% 92%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%),linear-gradient(180deg,#1d58c0 0%,#2f73d4 48%,#8fbcec 100%)}
@@ -15,10 +15,10 @@ html,body{background:var(--bg)}
 .intro-lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:none;stroke:#fff;stroke-linecap:round}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .intro-lines{stroke:var(--mint);opacity:.12}}
 .intro-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9vh 20px 0}
-.mark{--fs:min(24vh,15vw);display:flex;align-items:center;justify-content:center;font:400 var(--fs)/.8 var(--serif);letter-spacing:-.025em;color:var(--ink);user-select:none}
-.mk{display:block;transform:translateY(.035em)}
-.pill{position:relative;flex:none;display:block;width:calc(var(--fs) * 2.2);height:calc(var(--fs) * .74);margin:0 calc(var(--fs) * .09);border-radius:999px;overflow:hidden;background:var(--sky);box-shadow:0 30px 60px -36px rgba(14,48,110,.55)}
-.pill video{position:absolute;top:0;left:50%;height:100%;width:calc(var(--fs) * 2.2);min-width:100%;transform:translateX(-50%);object-fit:cover;object-position:center top;opacity:0}
+.mark{--fs:min(21vh,14vw);display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 var(--fs)/.8 var(--serif);letter-spacing:-.025em;color:var(--ink);user-select:none}
+.mk{display:block;letter-spacing:-.02em;white-space:nowrap}
+.pill{position:relative;flex:none;display:block;width:calc(var(--fs) * 2.3);height:calc(var(--fs) * .5);margin:calc(var(--fs) * .16) 0 0;border-radius:999px;overflow:hidden;background:var(--sky);box-shadow:0 30px 60px -36px rgba(14,48,110,.55)}
+.pill video{position:absolute;top:0;left:50%;height:100%;width:calc(var(--fs) * 2.3);min-width:100%;transform:translateX(-50%);object-fit:cover;object-position:center top;opacity:0}
 .hair{position:absolute;inset:0;background:#b9c2bf;opacity:0;pointer-events:none}
 .tag{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;font:500 11px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.24em;color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(10,40,90,.35);animation:fadeIn .8s var(--e-out) 1.9s both}
 .tag.l{left:clamp(14px,1.6vw,26px)}.tag.r{right:clamp(14px,1.6vw,26px)}
@@ -79,9 +79,8 @@ html,body{background:var(--bg)}
 
 /* ---------- Phone ---------- */
 @media (max-width:720px){
-  .mark{--fs:min(34vw,15vh);flex-direction:column}
-  .mk{transform:none}
-  .pill{width:calc(100vw - 40px);height:calc((100vw - 40px) / 2);margin:calc(var(--fs) * .07) 0}
+  .mark{--fs:min(27vw,15vh)}
+  .pill{width:calc(100vw - 40px);height:calc((100vw - 40px) / 2.2);margin-top:calc(var(--fs) * .2)}
   .pill video{width:100%}
   .intro-stage{padding:3vh 20px 1vh}
   .intro-h{margin-top:20px;font-size:22px}
