@@ -13,7 +13,7 @@ Static marketing site for Tapi, the AI travel concierge for Nigeria. Plain HTML,
 
 ## Home page
 
-The home page has its own styles and motion in `assets/css/home.css` and `assets/js/home.js`; every other page uses only `site.css`.
+Every page loads `assets/css/premium.css` and `assets/js/premium.js`, which add the grain, the line-pattern page headers, the entrance motion and the closing video band on the marketing pages. The home page also loads `assets/css/home.css` and `assets/js/home.js` for the TAPI hero and the status ticker.
 
 - **Hero:** the word TAPI sits over a pill-shaped window that opens from a hairline onto a looping sky video. The design is adapted from the free "Wild Pil" design on MotionSites.
 - **Videos:** the hero sky and the closing band at the bottom are hosted on the MotionSites CDN; the URLs are in `index.html`. To use your own footage, replace the `<source src>` in `.pill` and `.band`. Short, muted, loopable MP4s of 3 to 6 MB work best.

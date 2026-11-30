@@ -1,15 +1,5 @@
 /* Home page. Hero adapted from the "Wild Pil" MotionSites design: the word TAPI over a pill-shaped
    window onto the sky that opens from a hairline. Loaded on index.html only. */
-html,body{background:var(--bg)}
-.home{--e-out:cubic-bezier(.22,1,.36,1);--serif:"Cormorant Garamond",Cardo,Georgia,serif;
-  --sky:radial-gradient(60% 70% at 62% 78%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),radial-gradient(40% 50% at 40% 92%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%),linear-gradient(180deg,#1d58c0 0%,#2f73d4 48%,#8fbcec 100%)}
-::selection{background:color-mix(in srgb,var(--mint) 35%,transparent);color:var(--ink)}
-
-/* Film grain ties the video and the page together */
-.home::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-@media (prefers-color-scheme:dark){.home:not([data-theme=light])::after{mix-blend-mode:screen;opacity:.035}}
-
 /* ---------- Intro ---------- */
 .intro{position:relative;isolation:isolate;min-height:calc(100vh - 77px);min-height:calc(100svh - 77px);display:grid;grid-template-rows:1fr auto;overflow:hidden}
 .intro-lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:none;stroke:#fff;stroke-linecap:round}
@@ -33,11 +23,7 @@ html,body{background:var(--bg)}
 /* Entrance: everything sits at its final state; the animations only hold it back for a moment */
 .hx{animation:rise .9s var(--e-out) calc(1.15s + var(--i,0) * .12s) both}
 .home .navbar{animation:navIn .8s var(--e-out) 1.05s both}
-@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
 @keyframes navIn{from{transform:translateY(-140%)}}
-@keyframes rule{from{transform:scaleX(0)}}
-@keyframes fadeIn{from{opacity:0}}
-
 /* ---------- Status ticker ---------- */
 .ticker{display:flex;align-items:center;gap:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0 26px max(28px,calc((100vw - 1120px) / 2 + 28px))}
 .tk-l{flex:none;margin:0;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);max-width:16ch;line-height:1.5}
@@ -54,28 +40,11 @@ html,body{background:var(--bg)}
 #matters{padding:170px 0;border-top:0}
 #matters .big{font:300 clamp(30px,4.2vw,56px)/1.18 var(--serif);letter-spacing:-.01em;margin:0;max-width:24ch}
 #matters .narrow{max-width:1000px}
-.lit{--p:100%;background:linear-gradient(180deg,var(--ink) calc(var(--p) - 4%),color-mix(in srgb,var(--mute) 38%,transparent) calc(var(--p) + 4%));-webkit-background-clip:text;background-clip:text;color:transparent}
-
 /* ---------- Refinements to the sections below ---------- */
 .home section h2{letter-spacing:-.025em}
 .home .srow{transition:padding .5s var(--e-out),background .4s}
 @media (hover:hover){.home .srow:hover{padding-left:18px;background:linear-gradient(90deg,color-mix(in srgb,var(--mint) 7%,transparent),transparent 70%)}}
 .home .stk .bf{border-radius:22px;box-shadow:0 50px 100px -50px rgba(10,30,24,.55)}
-
-/* ---------- Closing band ---------- */
-.cta2{padding:40px 0 150px;border-top:0}
-.band{position:relative;isolation:isolate;overflow:hidden;border-radius:clamp(24px,3vw,40px);min-height:clamp(440px,64vh,640px);display:flex;align-items:flex-end;background:linear-gradient(180deg,#f2c79b 0%,#e9a87f 40%,#6f7f9a 100%)}
-.band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:0;z-index:-2}
-.band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,16,28,0) 25%,rgba(8,16,28,.62) 100%),linear-gradient(90deg,rgba(8,16,28,.35),rgba(8,16,28,0) 60%)}
-.band-in{padding:clamp(28px,5vw,64px);max-width:660px;color:#fff}
-.band .eyebrow{color:rgba(255,255,255,.75)}
-.band h2{color:#fff;font-size:clamp(40px,6vw,80px);max-width:14ch;text-wrap:balance}
-.band .lead{color:rgba(255,255,255,.84);margin-top:18px}
-.band-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.btn.light{background:#fff;color:#0f1f1a;border-color:#fff;box-shadow:none}
-.btn.light:hover{background:#eaf2ef;color:#0f1f1a}
-.btn.ghost{border-color:rgba(255,255,255,.55);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgba(255,255,255,.08)}
-.btn.ghost:hover{background:#fff;color:#0f1f1a}
 
 /* ---------- Phone ---------- */
 @media (max-width:720px){
@@ -91,11 +60,8 @@ html,body{background:var(--bg)}
   .ticker{flex-direction:column;align-items:stretch;gap:16px;padding:22px 0}
   .tk-l{padding:0 20px;max-width:none}
   #matters{padding:110px 0}
-  .cta2{padding:10px 0 100px}
-  .band{min-height:520px}
 }
 
 @media (prefers-reduced-motion:reduce){
   .hx,.home .navbar,.intro-rule,.tag,.tk-track{animation:none}
-  .lit{--p:100%!important}
 }
