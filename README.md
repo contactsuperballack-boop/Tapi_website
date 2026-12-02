@@ -13,10 +13,18 @@ Static marketing site for Tapi, the AI travel concierge for Nigeria. Plain HTML,
 
 ## Home page
 
-Every page loads `assets/css/premium.css` and `assets/js/premium.js`, which add the grain, the line-pattern page headers, the entrance motion and the closing video band on the marketing pages. The home page also loads `assets/css/home.css` and `assets/js/home.js` for the TAPI hero and the status ticker.
+## Try page and demo
+
+`/try` embeds the interactive app demo (`demo/app.html`, styled by `assets/css/demo.css`, scripted by `assets/js/demo.js`) in an iframe, beside a list of its screens (`assets/css/try.css`, `assets/js/try.js`). It runs on sample data. `vercel.json` lets only `/demo/*` be framed (by this site) and allows the two hero videos; everything else keeps the strict headers. To change demo content, edit the data at the top of `assets/js/demo.js`.
+
+## Look
+
+No gradients or glow: flat paper and ink, with a flight route (ABV to LOS) as the one recurring graphic: the dotted arc on the home hero, the label above each page title, and the boarding pass that closes each marketing page.
+
+Every page loads `assets/css/premium.css` and `assets/js/premium.js`, which add the page headers, the entrance motion and the boarding-pass closing section on the marketing pages. The home page also loads `assets/css/home.css` and `assets/js/home.js` for the TAPI hero and the status ticker.
 
 - **Hero:** the word TAPI sits over a pill-shaped window that opens from a hairline onto a looping sky video. The design is adapted from the free "Wild Pil" design on MotionSites.
-- **Videos:** the hero sky and the closing band at the bottom are hosted on the MotionSites CDN; the URLs are in `index.html`. To use your own footage, replace the `<source src>` in `.pill` and `.band`. Short, muted, loopable MP4s of 3 to 6 MB work best.
+- **Videos:** the hero sky and the closing band at the bottom are hosted on the MotionSites CDN; the URLs are in `index.html`. To use your own footage, replace the `<source src>` in `.pill` (and the host in the `media-src` rule of `vercel.json`). Short, muted, loopable MP4s of 3 to 6 MB work best.
 - If a video fails to load, a CSS sky gradient shows instead. With JavaScript off or reduced motion on, the page shows its finished state with nothing hidden.
 
 Copy changed on the home page, so run `npm run strings` and then `npm run translate` to refresh the locale files.
