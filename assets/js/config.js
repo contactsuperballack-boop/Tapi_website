@@ -5,6 +5,8 @@ window.TAPI_CONFIG = {
   // Set true only if the Tapi API is on the same origin as this site (for example tapitravels.com/v1/...).
   // Then sign-in and sign-up run on this site and redirect to appUrl after success.
   inlineAuth: false,
+  appLive: false,            // set true when the app is live so Get started opens the app
+  waitlistApi: '/api/waitlist',
   // API base for inline auth. '' means same origin.
   apiBase: '',
   // WhatsApp number, digits only with country code, for example '2348012345678'. Empty hides the WhatsApp buttons.

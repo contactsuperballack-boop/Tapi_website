@@ -85,3 +85,19 @@ robots.txt, sitemap.xml, llms.txt  search and AI-search files
 - Terms, Privacy and Refunds are drafts with blanks. Have a lawyer complete them.
 - Add `integrity` and `crossorigin` hashes to the two CDN scripts (Anime.js, ECharts) in `assets/js/fx.js`, or host them yourself.
 - Check the site in Google Search Console and submit `sitemap.xml`.
+
+## Early-access sign-up
+
+`/sign-up` is a four-step flow (who you are, contact details, what you need, review and consent). It posts JSON to `api/waitlist.js`, which validates it and forwards it to the URL in the Vercel environment variable `WAITLIST_WEBHOOK_URL`. Use these details for first onboarding when Tapi goes live. Without the variable the function answers 503 and the page opens an email draft to hello@tapitravels.com instead, so no sign-up is lost.
+
+A simple webhook is a Google Apps Script web app (deploy as "Anyone") bound to a Sheet:
+
+```js
+function doPost(e) {
+  const d = JSON.parse(e.postData.contents);
+  SpreadsheetApp.getActiveSheet().appendRow([d.receivedAt, d.role, d.name, d.email, d.whatsapp, d.city, d.company, d.interests.join(', '), d.lang]);
+  return ContentService.createTextOutput('ok');
+}
+```
+
+"Get started" links point to `/sign-up` while `appLive: false` in `assets/js/config.js`. Set it to `true` when the app is live and they go to the app instead. `/book-a-demo` redirects to `/try`.

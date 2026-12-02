@@ -1,6 +1,9 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/book-a-demo", "destination": "/try", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/((?!demo/).*)",
