@@ -2,8 +2,7 @@
    window onto the sky that opens from a hairline. Loaded on index.html only. */
 /* ---------- Intro ---------- */
 .intro{position:relative;isolation:isolate;min-height:calc(100vh - 77px);min-height:calc(100svh - 77px);display:grid;grid-template-rows:1fr auto;overflow:hidden}
-.intro-lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:none;stroke:#fff;stroke-linecap:round}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .intro-lines{stroke:var(--mint);opacity:.12}}
+.intro-lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:none;stroke:var(--mint);stroke-width:1.5;stroke-dasharray:2 9;stroke-linecap:round;opacity:.7;animation:fadeIn 1.6s var(--e-out) 1.4s both}
 .intro-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9vh 20px 0}
 .mark{--fs:min(21vh,14vw);display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 var(--fs)/.8 var(--serif);letter-spacing:-.025em;color:var(--ink);user-select:none}
 .mk{display:block;letter-spacing:-.02em;white-space:nowrap}
@@ -43,7 +42,7 @@
 /* ---------- Refinements to the sections below ---------- */
 .home section h2{letter-spacing:-.025em}
 .home .srow{transition:padding .5s var(--e-out),background .4s}
-@media (hover:hover){.home .srow:hover{padding-left:18px;background:linear-gradient(90deg,color-mix(in srgb,var(--mint) 7%,transparent),transparent 70%)}}
+@media (hover:hover){.home .srow:hover{padding-left:18px;background:color-mix(in srgb,var(--mint) 7%,transparent)}}
 .home .stk .bf{border-radius:22px;box-shadow:0 50px 100px -50px rgba(10,30,24,.55)}
 
 /* ---------- Phone ---------- */
