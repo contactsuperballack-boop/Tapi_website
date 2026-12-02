@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),side=$('#side');
-const EMBED=/[?&]embed=1/.test(location.search);
+const EMBED=/[?&]embed=1/.test(location.search)||self!==top;
 if(EMBED)document.documentElement.classList.add('embed');
 const SOON=EMBED?900:1900;
 let S={tab:'home',day:0,flight:0,esim:1,pay:null,plan:'Pro',chat:[]};

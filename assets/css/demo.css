@@ -64,7 +64,7 @@ h3{font-size:16px;margin:18px 0 8px}
 .big{width:84px;height:84px;margin:0 auto 18px;border-radius:26px;background:var(--mint);display:grid;place-items:center;font-size:40px;color:var(--g)}
 .tabs{display:flex;background:#e6ecea;border-radius:12px;padding:3px;margin:10px 0}
 .tabs button{flex:1;padding:8px;border-radius:9px;font-size:13px}.tabs .on{background:#fff;font-weight:700}
-@media(max-width:860px){#side{position:fixed;inset:0;width:100%;z-index:50;display:none}#side.open{display:block}#top{display:flex}#stage{padding-top:56px;box-sizing:border-box}#ph{box-shadow:none}}
+@media(max-width:860px){#side{position:fixed;inset:0;width:100%;z-index:50;display:none}#side.open{display:block}#top{display:flex}#ph{box-shadow:none}}
 #load{background:radial-gradient(circle at 50% 35%,#22302b,#151a18 70%)}
 .lg{width:92px;height:110px;animation:pop 2s ease-in-out infinite}
 .arc{display:flex;align-items:center;gap:18px}.arc i{width:90px;height:40px;border-top:2px dashed var(--mint);border-radius:50% 50% 0 0;opacity:.7;animation:fade 1.6s ease-in-out infinite}.arc i:last-child{animation-delay:.5s}
