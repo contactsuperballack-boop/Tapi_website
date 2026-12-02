@@ -73,3 +73,6 @@ main>.cta2:first-child{padding-top:60px}
 .btn.light{background:#fff;color:#0f1f1a;border-color:#fff;box-shadow:none}
 .btn.light:hover{background:#eaf2ef;color:#0f1f1a}
 .band .btn.ghost{color:#fff}.band .btn.ghost:hover{color:#0f1f1a}
+.quote{margin:44px 0 10px;padding:34px 0 30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quote blockquote{margin:0;font:300 italic clamp(28px,4vw,44px)/1.18 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.quote figcaption{margin-top:14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
