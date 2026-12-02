@@ -6,6 +6,7 @@
 
   // Sign in / Get started links go straight to the app unless inline auth is on.
   document.querySelectorAll('a[data-auth]').forEach((a) => {
+    if (a.dataset.auth === 'signup' && !C.appLive) return; /* Get started opens the early-access sign-up until the app is live */
     if (!C.inlineAuth && C.appUrl) a.href = C.appUrl.replace(/\/?$/, '/') + '#/' + a.dataset.auth;
   });
   // WhatsApp buttons

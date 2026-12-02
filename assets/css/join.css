@@ -1,0 +1,48 @@
+/* /sign-up : early-access flow */
+.join{padding:64px 0 110px}
+.join-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(36px,7vw,110px);align-items:start}
+.join-copy h1{font-weight:300;letter-spacing:-.03em;line-height:.98;font-size:clamp(44px,6.4vw,88px);margin:10px 0 22px}
+.join-copy .lead{max-width:38ch}
+.join-points{list-style:none;margin:34px 0 0;padding:0;max-width:38ch}
+.join-points li{padding:13px 0 13px 26px;border-top:1px solid var(--line);position:relative;color:var(--mute);font-size:15px}
+.join-points li::before{content:"";position:absolute;left:2px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.join-card{position:relative;border:1px solid var(--line);border-radius:22px;padding:30px clamp(20px,4vw,38px) 34px;background:var(--bg)}
+.route{display:flex;align-items:center;gap:12px;font:500 11px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.26em;color:var(--mute)}
+.rl{position:relative;flex:1;height:18px;display:block}
+.rl::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.5px dashed var(--line)}
+.rl i{position:absolute;top:0;left:var(--p,0%);width:18px;height:18px;margin-left:-9px;color:var(--mint);transition:left .7s cubic-bezier(.22,1,.36,1)}
+.rl i svg{display:block}
+.step-no{margin:26px 0 8px;font:500 11px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mint)}
+.jp{display:none}
+.jp.on{display:block;animation:jin .5s cubic-bezier(.22,1,.36,1)}
+@keyframes jin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.jp h2{font-weight:300;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.08;margin:0 0 22px}
+.jp .l{display:block;margin:18px 0 6px}
+.opt-l{font-weight:400;color:var(--mute);margin-left:6px;font-size:.85em}
+.roles{display:grid;gap:10px}
+.roles button{display:block;text-align:left;width:100%;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:none;color:var(--ink);cursor:pointer;font:inherit;transition:border-color .25s,background .25s}
+.roles button b{display:block;font:300 24px/1.2 var(--serif);margin-bottom:4px}
+.roles button span{color:var(--mute);font-size:14px}
+.roles button:hover{border-color:var(--mint)}
+.roles button[aria-checked=true]{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 12%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .tgl{padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s,background .2s}
+.chips .tgl[aria-pressed=true]{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 14%,transparent)}
+.rev{margin:0 0 20px}
+.rev div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.rev dt{font:500 11px/1.6 "DM Sans",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.rev dd{margin:0;overflow-wrap:anywhere}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;font-size:14px;color:var(--mute);cursor:pointer}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--mint)}
+.chk a{color:var(--mint)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.jnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.join-card.fin>.jnav,.join-card.fin #j-err,.join-card.fin .step-no{display:none}
+.done .pass{display:block;padding:0;background:none;border:0;box-shadow:none;color:inherit}
+.stub-row{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:28px;margin:26px 0 0;padding-top:20px;border-top:1px dashed var(--line)}
+.stub-row dt{font:500 10px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.stub-row dd{margin:8px 0 0;font:300 34px/1 var(--serif)}
+.stub-row dd.st{font:italic 400 22px/1.4 var(--serif);color:var(--mint)}
+@media (max-width:900px){.join{padding:40px 0 70px}.join-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.jp.on{animation:none}.rl i{transition:none}}
+.pass-sm::before,.pass-sm::after{display:none!important}
