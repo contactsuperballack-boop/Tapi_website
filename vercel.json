@@ -2,7 +2,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/book-a-demo", "destination": "/try", "permanent": true }
+    { "source": "/book-a-demo", "destination": "/try", "permanent": true },
+    { "source": "/widget", "destination": "/itineraries", "permanent": true }
   ],
   "headers": [
     {
