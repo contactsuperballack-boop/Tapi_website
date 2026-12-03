@@ -70,6 +70,7 @@
     let n = 1; const unit = 185000, o = $('wn'), t = $('wt');
     const r = () => { o.textContent = n; t.textContent = '₦' + (unit * n).toLocaleString('en-NG'); };
     $('wb').onclick = () => { m.style.display = 'flex'; };
+    $('wb').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); m.style.display = 'flex'; } };
     $('wc').onclick = () => { m.style.display = 'none'; };
     $('wm1').onclick = () => { if (n > 1) { n--; r(); } };
     $('wp1').onclick = () => { if (n < 10) { n++; r(); } };

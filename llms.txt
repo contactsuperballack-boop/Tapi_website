@@ -1,11 +1,11 @@
 # Tapi
 
-> Tapi is the first complete AI travel concierge in Nigeria. It finds flights and hotels, plans itineraries, waits for your approval on every booking, and takes payment in naira through Paystack, verified before an order is marked paid.
+> Tapi is the first complete AI travel concierge in Nigeria. It finds flights and hotels, plans itineraries, waits for your approval on every booking, and takes payment in naira through secured payments, verified before an order is marked paid.
 
 ## Key pages
 - [How it works](https://tapitravels.com/how-it-works): the five steps from request to paid trip
 - [Pricing](https://tapitravels.com/pricing): Free, and Pro at ₦9,900 a month (flight deals, eSIMs, itinerary planner and builder, concierge, API access)
-- [Payments](https://tapitravels.com/payments): naira checkout through Paystack and how payments are verified
+- [Payments](https://tapitravels.com/payments): naira checkout through secured payments and how payments are verified
 - [Travel agencies](https://tapitravels.com/solutions/travel-agencies): client trips and approvals
 - [Private trips](https://tapitravels.com/solutions/private-trips): trips planned around you, with a concierge
 - [Security](https://tapitravels.com/security): how payments and data are protected
