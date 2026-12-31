@@ -6,6 +6,9 @@
 
   // 1. Videos fade in once they have a frame, and only play while on screen.
   const vids = [...document.querySelectorAll('video.sky')];
+  // Data-saver or a slow link: keep the page's solid fallback and never fetch the video.
+  const c = navigator.connection;
+  if (c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || ''))) return void (document.documentElement.classList.add('no-vid'));
   vids.forEach((v) => {
     const show = () => { if (v.style.opacity === '1') return; v.style.opacity = '1'; if (v.animate && !reduce) v.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: 'ease-out' }); };
     v.addEventListener('loadeddata', show);
