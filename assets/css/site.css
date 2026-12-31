@@ -1,3 +1,6 @@
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 500;font-display:swap;src:url(/assets/fonts/cormorant.woff) format("woff")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 500;font-display:swap;src:url(/assets/fonts/cormorant-italic.woff) format("woff")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/dmsans.woff) format("woff")}
 
 :root{--bg:#121816;--bg2:#18211e;--ink:#f1f4f2;--mute:#9aa8a3;--mint:#9fc9c1;--line:rgba(159,201,193,.18);color-scheme:dark;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
